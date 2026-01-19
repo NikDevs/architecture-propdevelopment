@@ -1,0 +1,19 @@
+@startuml
+!RELATIVE_INCLUDE="relative"
+!include ./puml_tmpl/C4_Context.puml
+
+Person(Owner, "Собственник жилья", "Использует мобильное приложение для управления доступом в домом")
+
+System_Boundary(PropDevelopment, "PropDevelopment") {
+  System(PropDevelopmentPlatform, "Платформа PropDevelopment", "Сервисы для собственников: ЖКУ, уведомления, управление доступом")
+}
+
+System_Ext(SmartHomePartner, "Платформа партнёра «Умный дом»", "Предоставляет сервисы интеллектуального домофона и шлагбаума")
+System_Ext(IntercomDevices, "Интеллектуальные домофоны", "Домофоны с видеокамерами и биометрическим распознаванием")
+System_Ext(BarrierDevices, "Интеллектуальные шлагбаумы", "Камеры распознавания номеров и контроллеры шлагбаума")
+
+Rel(Owner, PropDevelopmentPlatform, "Управляет доступом, просматривает события", "Mobile App / HTTPS")
+Rel(PropDevelopmentPlatform, SmartHomePartner, "Передаёт команды управления, получает события", "REST / Webhooks / HTTPS")
+Rel(SmartHomePartner, IntercomDevices, "Управляет устройствами, обрабатывает биометрию", "IoT")
+Rel(SmartHomePartner, BarrierDevices, "Распознаёт номера и управляет доступом", "IoT")
+@enduml
